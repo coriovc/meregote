@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B060C" />
+  <title>Mi Cumpleaños — Mario Meregote</title>
+  <meta name="description" content="Invitación digital al cumpleaños de Mario Meregote. Sábado 19 de diciembre a las 10:30 PM en el bar de Chitón, Madrid." />
+
+  <!-- Google Fonts: Tipografías editoriales y caligrafía elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO — BURDEOS PROFUNDO, MARFIL Y ORO METÁLICO
+       ========================================================================== */
+    :root {
+      --wine-deep: #240307;
+      --wine-base: #42070E;
+      --wine-mid: #5A0B15;
+      --wine-rich: #6E111D;
+
+      --ivory: #FAF5EC;
+      --ivory-warm: #F2E9DA;
+      --ivory-border: rgba(208, 175, 108, 0.45);
+
+      --ink: #23080B;
+      --ink-soft: #54373A;
+
+      --gold: #C8A252;
+      --gold-bright: #E5C77E;
+      --gold-dark: #9B7832;
+
+      --font-script: 'Pinyon Script', cursive;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+      --radius-pill: 9999px;
+    }
+
+    /* ==========================================================================
+       2. RESET Y BASE MOBILE-FIRST
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background-color: var(--wine-deep);
+    }
+
+    body {
+      min-height: 100dvh;
+      width: 100%;
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(126, 22, 34, 0.55) 0%, transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(110, 17, 29, 0.4) 0%, transparent 50%),
+        linear-gradient(180deg, var(--wine-base) 0%, var(--wine-deep) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Sutil brillo ambiental sin filtros pesados para 60fps en móvil */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(229, 199, 126, 0.08), transparent 70%),
+        radial-gradient(ellipse 90% 60% at 50% 100%, rgba(10, 1, 2, 0.65), transparent 70%);
+    }
+
+    /* ==========================================================================
+       3. CONTROLES SUPERIORES ROUNDED
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: -10px;
+    }
+
+    .pill-ctrl {
+      pointer-events: auto;
+      appearance: none;
+      border: 1px solid rgba(229, 199, 126, 0.45);
+      background: rgba(36, 3, 7, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s var(--ease-out-expo), opacity 0.3s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pill-ctrl:hover,
+    .pill-ctrl:focus-visible {
+      border-color: var(--gold-bright);
+      background: rgba(66, 7, 14, 0.9);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .pill-ctrl:active {
+      transform: scale(0.96);
+    }
+
+    .pill-ctrl.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    /* Botón flotante circular de música */
+    .music-fab {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 70;
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(229, 199, 126, 0.55);
+      background: rgba(36, 3, 7, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold-bright);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .music-fab:hover {
+      border-color: var(--gold-bright);
+      transform: scale(1.06);
+    }
+
+    .music-fab:active {
+      transform: scale(0.94);
+    }
+
+    .music-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+    }
+
+    .music-bars span {
+      width: 2.5px;
+      height: 6px;
+      border-radius: 99px;
+      background: currentColor;
+      transition: height 0.25s ease, opacity 0.25s ease;
+    }
+
+    .music-fab.is-playing .music-bars span:nth-child(1) {
+      animation: eqBar 0.85s ease-in-out infinite alternate;
+    }
+    .music-fab.is-playing .music-bars span:nth-child(2) {
+      animation: eqBar 0.65s ease-in-out 0.2s infinite alternate;
+    }
+    .music-fab.is-playing .music-bars span:nth-child(3) {
+      animation: eqBar 0.95s ease-in-out 0.35s infinite alternate;
+    }
+    .music-fab.is-playing .music-bars span:nth-child(4) {
+      animation: eqBar 0.75s ease-in-out 0.1s infinite alternate;
+    }
+
+    .music-fab:not(.is-playing) .music-bars span {
+      height: 4px;
+      opacity: 0.5;
+    }
+
+    @keyframes eqBar {
+      0% { height: 4px; }
+      100% { height: 16px; }
+    }
+
+    .pill-ctrl svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+
+    /* ==========================================================================
+       4. ESCENA DE APERTURA: SOBRE BURDEOS CON SELLO DE LACRE DORADO
+       ========================================================================== */
+    .envelope-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(110, 17, 29, 0.65) 0%, rgba(36, 3, 7, 0.98) 72%);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo), visibility 0.7s;
+    }
+
+    .envelope-gate.is-opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 11vw, 4.2rem);
+      color: var(--gold-bright);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      margin-bottom: 4px;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    .gate-kicker {
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(250, 245, 236, 0.78);
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    /* Sobre interactivo */
+    .wax-envelope {
+      position: relative;
+      width: min(320px, 84vw);
+      aspect-ratio: 1.42 / 1;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #68101C 0%, #44070F 65%, #300409 100%);
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(229, 199, 126, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+      user-select: none;
+    }
+
+    .wax-envelope:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(229, 199, 126, 0.5);
+    }
+
+    .wax-envelope:active {
+      transform: scale(0.97);
+    }
+
+    /* Tarjeta marfil asomándose dentro del sobre al abrir */
+    .envelope-inner-card {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 12%;
+      bottom: 10%;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #FDF9F2 0%, #EFE4D2 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      transition: transform 0.6s var(--ease-out-expo), opacity 0.45s ease;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 14px;
+    }
+
+    .envelope-inner-card span {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--wine-mid);
+    }
+
+    .envelope-gate.is-opening .envelope-inner-card {
+      opacity: 1;
+      transform: translateY(-34px) scale(1);
+      transition-delay: 0.16s;
+    }
+
+    /* Bolsillo frontal del sobre (tapa inferior y laterales) */
+    .wax-envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .wax-envelope-pocket svg,
+    .wax-envelope-top-flap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Solapa superior animada en 3D */
+    .wax-envelope-top-flap {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.6s var(--ease-out-expo), opacity 0.4s ease;
+      backface-visibility: hidden;
+    }
+
+    .envelope-gate.is-opening .wax-envelope-top-flap {
+      transform: rotateX(165deg);
+    }
+
+    /* Sello de lacre dorado */
+    .wax-seal-btn {
+      position: relative;
+      z-index: 4;
+      width: 74px;
+      height: 74px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: radial-gradient(circle at 35% 30%, #F1D78E 0%, #C8A252 48%, #8E6A25 100%);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(68, 44, 8, 0.55);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+      animation: sealPulse 2.6s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-spring), opacity 0.28s ease;
+    }
+
+    .wax-seal-btn::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(90, 62, 12, 0.45);
+      pointer-events: none;
+    }
+
+    .wax-seal-monogram {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #422A06;
+      text-shadow: 0 1px 0 rgba(255, 236, 178, 0.65);
+      line-height: 1;
+      display: block;
+      text-align: center;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(229, 199, 126, 0.35); }
+      50% { transform: scale(1.05); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 0 12px rgba(229, 199, 126, 0); }
+    }
+
+    .envelope-gate.is-opening .wax-seal-btn {
+      animation: none;
+      transform: scale(1.22);
+      opacity: 0;
+    }
+
+    /* Destellos animados alrededor del sobre */
+    .gate-star {
+      position: absolute;
+      z-index: 5;
+      color: var(--gold-bright);
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(229, 199, 126, 0.65));
+      animation: starTwinkle 2.8s ease-in-out infinite;
+    }
+    .gs-1 { top: -14px; left: 14px; width: 19px; height: 19px; animation-delay: 0s; }
+    .gs-2 { top: 14px; right: -12px; width: 15px; height: 15px; animation-delay: 0.7s; }
+    .gs-3 { bottom: -10px; right: 24px; width: 17px; height: 17px; animation-delay: 1.4s; }
+    .gs-4 { bottom: 18px; left: -12px; width: 13px; height: 13px; animation-delay: 2.1s; }
+    .gs-5 { top: -10px; right: 32px; width: 11px; height: 11px; animation-delay: 1.05s; }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.75) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(18deg);
+      }
+    }
+
+    .gate-cta {
+      margin-top: 28px;
+      appearance: none;
+      border: 1px solid rgba(229, 199, 126, 0.6);
+      background: linear-gradient(135deg, rgba(200, 162, 82, 0.22), rgba(200, 162, 82, 0.08));
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.25s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .gate-cta:hover {
+      background: rgba(200, 162, 82, 0.3);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    .gate-cta:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       5. CONTENEDOR EDITORIAL PRINCIPAL (TIRA VERTICAL ESTILO INVITACIÓN)
+       ========================================================================== */
+    .invitation-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      padding: max(20px, calc(env(safe-area-inset-top) + 14px)) 16px max(40px, calc(env(safe-area-inset-bottom) + 28px));
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+
+    .invitation-shell.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animación fluida por scroll (GPU-friendly) */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal-block.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. BLOQUE 1: CABECERA CALIGRÁFICA & TARJETA MARFIL CON LAZO DORADO
+       ========================================================================== */
+    .hero-header {
+      text-align: center;
+      padding: 6px 8px 4px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-serif);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.75rem, 11.2vw, 4.3rem);
+      font-weight: 400;
+      color: var(--ivory);
+      line-height: 1.08;
+      padding: 0 12px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-subdate {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+    }
+
+    /* Tarjeta principal marfil con esquinas filigrana */
+    .ivory-card {
+      position: relative;
+      background: linear-gradient(170deg, #FDF9F2 0%, #F3EAD9 100%);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 30px 24px 36px;
+      text-align: center;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 1px rgba(200, 162, 82, 0.35);
+    }
+
+    .ivory-card-inner {
+      position: relative;
+      border: 1px solid rgba(155, 120, 50, 0.38);
+      border-radius: 10px;
+      padding: 26px 18px 28px;
+    }
+
+    .corner-svg {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      color: var(--gold-dark);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .c-tl { top: 8px; left: 8px; }
+    .c-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .c-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .c-br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+    .card-greeting {
+      font-family: var(--font-script);
+      font-size: clamp(2.1rem, 8.5vw, 2.7rem);
+      color: var(--wine-mid);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .card-copy {
+      font-family: var(--font-serif);
+      font-size: clamp(1.06rem, 3.8vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--ink);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* Lazo dorado metálico superpuesto abajo */
+    .gold-bow-wrap {
+      position: relative;
+      z-index: 3;
+      margin: -26px auto -8px;
+      width: 118px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       7. BLOQUE 2: TICKET VINTAGE DEL RESTAURANTE (ESTILO "NOVA STAR" DE LA FOTO)
+       ========================================================================== */
+    .ticket-card {
+      position: relative;
+      background: linear-gradient(180deg, #FCF8F0 0%, #EFE4D2 100%);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 28px 22px 26px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    /* Perforaciones circulares estilo ticket superior e inferior */
+    .ticket-dots {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 10px;
+      opacity: 0.9;
+    }
+
+    .ticket-dots-top {
+      margin: -28px -10px 18px;
+    }
+
+    .ticket-dots-bottom {
+      margin: 18px -10px -26px;
+    }
+
+    .ticket-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--wine-base);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+    }
+
+    .ticket-kicker {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .ticket-venue {
+      font-family: var(--font-script);
+      font-size: clamp(2.8rem, 11vw, 3.6rem);
+      color: var(--wine-mid);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(155, 120, 50, 0.45);
+      border-bottom: 1px solid rgba(155, 120, 50, 0.45);
+      margin: 0 auto 16px;
+    }
+
+    .ticket-cell {
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ticket-cell:first-child {
+      border-right: 1px solid rgba(155, 120, 50, 0.45);
+    }
+
+    .ticket-big {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 4.8vw, 1.55rem);
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-small {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .ticket-address {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .ticket-sax {
+      position: absolute;
+      right: 10px;
+      bottom: 14px;
+      width: 52px;
+      height: auto;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       8. BLOQUE 3: NOTA POLAROID & AMBIENTE DE NOCHE (ESTILO COLLAGE)
+       ========================================================================== */
+    .polaroid-section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0;
+    }
+
+    .polaroid-frame {
+      position: relative;
+      width: min(295px, 84vw);
+      background: var(--ivory);
+      padding: 14px 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transform: rotate(-1.5deg);
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    .polaroid-visual {
+      width: 100%;
+      height: 150px;
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 55% 40%, rgba(168, 28, 46, 0.55) 0%, rgba(56, 5, 11, 0.96) 78%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .polaroid-note {
+      position: relative;
+      margin: -22px auto 12px;
+      width: 88%;
+      background: #FFFDF8;
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transform: rotate(1.8deg);
+      text-align: center;
+    }
+
+    .paperclip-svg {
+      position: absolute;
+      top: -14px;
+      left: 16px;
+      width: 20px;
+      color: var(--gold-dark);
+    }
+
+    .polaroid-note p {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--wine-mid);
+      line-height: 1.4;
+    }
+
+    .polaroid-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       9. BLOQUE 4: MENÚ & CONFIRMACIÓN RSVP (BOTONES 100% ROUNDED)
+       ========================================================================== */
+    .rsvp-panel {
+      background: linear-gradient(165deg, rgba(90, 11, 21, 0.72) 0%, rgba(42, 4, 9, 0.9) 100%);
+      border: 1px solid rgba(229, 199, 126, 0.35);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .rsvp-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.2rem, 8.5vw, 2.8rem);
+      color: var(--gold-bright);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .rsvp-sub {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: rgba(250, 245, 236, 0.86);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* Selector opcional de plato principal (chips rounded) */
+    .dish-picker-label {
+      font-family: var(--font-serif);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .dish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .dish-chip {
+      appearance: none;
+      border: 1px solid rgba(229, 199, 126, 0.38);
+      background: rgba(250, 245, 236, 0.06);
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 38px;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+
+    .dish-chip.is-selected {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--ink);
+      border-color: var(--gold-bright);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(200, 162, 82, 0.35);
+    }
+
+    .dish-chip:active {
+      transform: scale(0.95);
+    }
+
+    /* Botones Rounded principales */
+    .btn-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.97);
+    }
+
+    .btn-pill svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Variante Oro Metálico */
+    .btn-gold {
+      background: linear-gradient(135deg, #EDD38E 0%, #C8A252 60%, #B38A3B 100%);
+      color: var(--ink);
+      box-shadow: 0 8px 24px rgba(200, 162, 82, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(229, 199, 126, 0.42);
+    }
+
+    /* Variante Burdeos sobre marfil */
+    .btn-wine {
+      background: linear-gradient(135deg, var(--wine-rich), var(--wine-base));
+      color: var(--ivory);
+      border-color: rgba(200, 162, 82, 0.45);
+      box-shadow: 0 8px 22px rgba(66, 7, 15, 0.28);
+      width: auto;
+      min-height: 44px;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+    }
+
+    .btn-wine:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(66, 7, 15, 0.38);
+    }
+
+    /* Variante Contorno Dorado */
+    .btn-outline-gold {
+      background: rgba(250, 245, 236, 0.06);
+      color: var(--gold-bright);
+      border-color: rgba(229, 199, 126, 0.55);
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(229, 199, 126, 0.14);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    /* Variante Sutil para "No podré asistir" */
+    .btn-ghost-ivory {
+      background: transparent;
+      color: rgba(250, 245, 236, 0.82);
+      border-color: rgba(250, 245, 236, 0.28);
+    }
+
+    .btn-ghost-ivory:hover {
+      background: rgba(250, 245, 236, 0.08);
+      border-color: rgba(250, 245, 236, 0.55);
+      color: var(--ivory);
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* ==========================================================================
+       10. BLOQUE 5: CIERRE CON SOBRE MARFIL Y SELLO DE LACRE
+       ========================================================================== */
+    .closing-envelope {
+      position: relative;
+      background: linear-gradient(180deg, #FAF5EC 0%, #EDE2D0 100%);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 28px 20px 26px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .closing-seal {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: var(--radius-pill);
+      background: radial-gradient(circle at 35% 30%, #F1D78E 0%, #C8A252 50%, #8E6A25 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .closing-seal span {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1;
+      color: #422A06;
+    }
+
+    .closing-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .closing-sign {
+      font-family: var(--font-script);
+      font-size: clamp(2.2rem, 8vw, 2.8rem);
+      color: var(--wine-mid);
+      line-height: 1.1;
+    }
+
+    /* ==========================================================================
+       11. BOTTOM SHEET INTERACTIVO DEL MENÚ (OPTIMIZADO PARA MÓVIL)
+       ========================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 2, 4, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (min-width: 600px) {
+      .sheet-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+    }
+
+    .menu-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88dvh;
+      background: linear-gradient(180deg, #FCF8F1 0%, #F2E9DA 100%);
+      color: var(--ink);
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.45s var(--ease-out-expo);
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .menu-sheet {
+        border-radius: 24px;
+        transform: translateY(24px) scale(0.96);
+      }
+    }
+
+    .sheet-backdrop.is-open .menu-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-handle-bar {
+      padding: 12px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(155, 120, 50, 0.25);
+      position: relative;
+    }
+
+    .sheet-handle {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(84, 55, 58, 0.25);
+    }
+
+    .sheet-header-title {
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--wine-mid);
+      margin-top: 6px;
+    }
+
+    .sheet-close-btn {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(155, 120, 50, 0.4);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .sheet-close-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sheet-body {
+      padding: 18px 22px max(24px, calc(env(safe-area-inset-bottom) + 18px));
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
+    }
+
+    .menu-course {
+      margin-bottom: 20px;
+    }
+
+    .menu-course-title {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--wine-mid);
+      margin-bottom: 8px;
+      display: inline-block;
+      border-bottom: 1px solid rgba(155, 120, 50, 0.45);
+      padding-bottom: 3px;
+    }
+
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .menu-or {
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--gold-dark);
+    }
+
+    .menu-meta {
+      margin: 14px 0 18px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(155, 120, 50, 0.1);
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    /* Respeto por movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.15s !important;
+      }
+    }
+  </style>
+</head>
+<body class="is-locked">
+
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Música de fondo -->
+  <audio id="bgMusic" src="./cancion.mp3" autoplay loop preload="auto" playsinline></audio>
+  <button id="musicToggleBtn" class="music-fab" type="button" aria-label="Reproducir o pausar música" title="Música">
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+  </button>
+
+  <!-- SVGs reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F2D98D" />
+        <stop offset="45%" stop-color="#C89F46" />
+        <stop offset="100%" stop-color="#8B661F" />
+      </linearGradient>
+
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 0 C12.5 7.5 16.5 11.5 24 12 C16.5 12.5 12.5 16.5 12 24 C11.5 16.5 7.5 12.5 0 12 C7.5 11.5 11.5 7.5 12 0 Z" />
+      </symbol>
+
+      <symbol id="icon-corner" viewBox="0 0 40 40">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M2 32 L2 2 L32 2" />
+          <path d="M2 15 C8 15, 15 8, 15 2" />
+          <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor" stroke="none" />
+        </g>
+      </symbol>
+
+      <!-- Lazo dorado satinado -->
+      <symbol id="icon-gold-bow" viewBox="0 0 160 95">
+        <g>
+          <path d="M74 42 C56 62, 34 78, 18 88 L35 84 L42 92 C54 78, 66 60, 77 45 Z" fill="url(#goldRibbonGrad)" stroke="#755415" stroke-width="0.9" />
+          <path d="M86 42 C104 62, 126 78, 142 88 L125 84 L118 92 C106 78, 94 60, 83 45 Z" fill="url(#goldRibbonGrad)" stroke="#755415" stroke-width="0.9" />
+          <path d="M74 36 C50 8, 12 10, 10 32 C8 50, 38 56, 74 41 Z" fill="url(#goldRibbonGrad)" stroke="#755415" stroke-width="1" />
+          <path d="M86 36 C110 8, 148 10, 150 32 C152 50, 122 56, 86 41 Z" fill="url(#goldRibbonGrad)" stroke="#755415" stroke-width="1" />
+          <path d="M70 37 C52 22, 28 24, 24 33 C22 40, 40 44, 69 39 Z" fill="#6F4F14" opacity="0.28" />
+          <path d="M90 37 C108 22, 132 24, 136 33 C138 40, 120 44, 91 39 Z" fill="#6F4F14" opacity="0.28" />
+          <rect x="70" y="29" width="20" height="18" rx="6" fill="url(#goldRibbonGrad)" stroke="#755415" stroke-width="1" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       ESCENA DE APERTURA: SOBRE BURDEOS CON SELLO DE LACRE DORADO
+       ====================================================================== -->
+  <section id="envelopeGate" class="envelope-gate" aria-label="Sobre de invitación">
+    <h2 class="gate-script">Invitación</h2>
+    <p class="gate-kicker">19 · 12 · 2026</p>
+
+    <div id="waxEnvelope" class="wax-envelope" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
+      <svg class="gate-star gs-1" aria-hidden="true"><use href="#icon-star" /></svg>
+      <svg class="gate-star gs-2" aria-hidden="true"><use href="#icon-star" /></svg>
+      <svg class="gate-star gs-3" aria-hidden="true"><use href="#icon-star" /></svg>
+      <svg class="gate-star gs-4" aria-hidden="true"><use href="#icon-star" /></svg>
+      <svg class="gate-star gs-5" aria-hidden="true"><use href="#icon-star" /></svg>
+
+      <div class="envelope-inner-card" aria-hidden="true">
+        <span>Mi Cumpleaños</span>
+      </div>
+
+      <div class="wax-envelope-pocket" aria-hidden="true">
+        <svg viewBox="0 0 320 225" preserveAspectRatio="none">
+          <path d="M0 225 L118 118 L202 118 L320 225 Z" fill="rgba(48, 4, 9, 0.65)" />
+          <path d="M0 225 L118 118 M320 225 L202 118" stroke="rgba(229,199,126,0.28)" stroke-width="1.1" />
+        </svg>
+      </div>
+
+      <div class="wax-envelope-top-flap" aria-hidden="true">
+        <svg viewBox="0 0 320 225" preserveAspectRatio="none">
+          <path d="M0 0 L160 124 L320 0 Z" fill="#5A0B15" stroke="rgba(229,199,126,0.42)" stroke-width="1.3" />
+        </svg>
+      </div>
+
+      <button id="waxSealBtn" class="wax-seal-btn" type="button" aria-label="Romper sello dorado">
+        <span class="wax-seal-monogram">M</span>
+      </button>
+    </div>
+
+    <button id="openInviteBtn" class="gate-cta" type="button">
+      <span>Toca para abrir</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+      </svg>
+    </button>
+  </section>
+
+  <!-- ======================================================================
+       INVITACIÓN PRINCIPAL (TIRA EDITORIAL FLUIDA)
+       ====================================================================== -->
+  <main id="invitationShell" class="invitation-shell" aria-label="Invitación de cumpleaños de Mario Meregote">
+
+    <!-- Control superior en flujo normal (no tapa contenido al hacer scroll) -->
+    <div class="top-bar">
+      <button id="replayBtn" class="pill-ctrl is-hidden" type="button" aria-label="Volver a ver el sobre">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Sobre</span>
+      </button>
+    </div>
+
+    <!-- 1. Cabecera Caligráfica -->
+    <header class="hero-header reveal-block">
+      <p class="hero-eyebrow">Estás cordialmente invitado</p>
+      <h1 class="hero-script">Mi Cumpleaños</h1>
+      <p class="hero-subdate">Sábado 19 de diciembre · 10:30 PM</p>
+    </header>
+
+    <!-- 2. Tarjeta Marfil Principal + Lazo Dorado -->
+    <section class="reveal-block" aria-label="Mensaje de invitación">
+      <div class="ivory-card">
+        <div class="ivory-card-inner">
+          <svg class="corner-svg c-tl" aria-hidden="true"><use href="#icon-corner" /></svg>
+          <svg class="corner-svg c-tr" aria-hidden="true"><use href="#icon-corner" /></svg>
+          <svg class="corner-svg c-bl" aria-hidden="true"><use href="#icon-corner" /></svg>
+          <svg class="corner-svg c-br" aria-hidden="true"><use href="#icon-corner" /></svg>
+
+          <p class="card-greeting">Queridos amigos,</p>
+          <p class="card-copy">
+            Te invito con mucho cariño a celebrar mi cumpleaños, compartiendo una noche especial con unas copas en el bar.
+          </p>
+        </div>
+      </div>
+      <div class="gold-bow-wrap" aria-hidden="true">
+        <svg viewBox="0 0 160 95" width="118" height="70"><use href="#icon-gold-bow" /></svg>
+      </div>
+    </section>
+
+    <!-- 3. Ticket Vintage del Bar Chitón -->
+    <section class="ticket-card reveal-block" aria-label="Detalles del bar y horario">
+      <div class="ticket-dots ticket-dots-top" aria-hidden="true">
+        <span class="ticket-dot"></span><span class="ticket-dot"></span><span class="ticket-dot"></span>
+        <span class="ticket-dot"></span><span class="ticket-dot"></span><span class="ticket-dot"></span>
+        <span class="ticket-dot"></span><span class="ticket-dot"></span><span class="ticket-dot"></span>
+        <span class="ticket-dot"></span><span class="ticket-dot"></span>
+      </div>
+
+      <p class="ticket-kicker">Bar &amp; Copas</p>
+      <h2 class="ticket-venue">Chitón</h2>
+
+      <div class="ticket-grid">
+        <div class="ticket-cell">
+          <span class="ticket-big">19 DIC</span>
+          <span class="ticket-small">Sábado</span>
+        </div>
+        <div class="ticket-cell">
+          <span class="ticket-big">22:30</span>
+          <span class="ticket-small">10:30 PM</span>
+        </div>
+      </div>
+
+      <p class="ticket-address">C/ Bárbara de Braganza, 9 · 28004 Madrid</p>
+
+      <div class="ticket-actions">
+        <a class="btn-pill btn-wine" href="https://maps.google.com/?q=Calle+de+B%C3%A1rbara+de+Braganza,+9,+28004+Madrid" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Cómo llegar</span>
+        </a>
+      </div>
+
+      <div class="ticket-dots ticket-dots-bottom" aria-hidden="true">
+        <span class="ticket-dot"></span><span class="ticket-dot"></span><span class="ticket-dot"></span>
+        <span class="ticket-dot"></span><span class="ticket-dot"></span><span class="ticket-dot"></span>
+        <span class="ticket-dot"></span><span class="ticket-dot"></span><span class="ticket-dot"></span>
+        <span class="ticket-dot"></span><span class="ticket-dot"></span>
+      </div>
+    </section>
+
+    <!-- 4. Polaroid & Nota de Ambiente -->
+    <section class="polaroid-section reveal-block" aria-label="Ambiente de la noche">
+      <div class="polaroid-frame">
+        <div class="polaroid-visual" aria-hidden="true">
+          <!-- Copa de vino / cóctel estilizada en oro -->
+          <svg width="78" height="110" viewBox="0 0 80 110" fill="none" stroke="#E5C77E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 18 H58 L55 44 C53 58, 46 65, 40 65 C34 65, 27 58, 25 44 Z" fill="rgba(168,28,46,0.45)" />
+            <path d="M25 38 Q40 43 55 38" stroke-dasharray="2 2" opacity="0.8" />
+            <line x1="40" y1="65" x2="40" y2="96" />
+            <ellipse cx="40" cy="97" rx="16" ry="3.5" />
+          </svg>
+        </div>
+
+        <div class="polaroid-note">
+          <svg class="paperclip-svg" viewBox="0 0 24 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M16 10v16a5 5 0 0 1-10 0V8a7 7 0 0 1 14 0v16" />
+          </svg>
+          <p>Noche de celebración &amp; copas en el bar</p>
+        </div>
+
+        <p class="polaroid-caption">Tonos vino, negro y dorado para brindar juntos</p>
+      </div>
+    </section>
+
+    <!-- 5. Panel de Confirmación RSVP (Botones Rounded) -->
+    <section class="rsvp-panel reveal-block" aria-label="Confirmar asistencia">
+      <h2 class="rsvp-title">Confirma tu asistencia</h2>
+      <p class="rsvp-sub">Confírmame tu asistencia por WhatsApp con un toque.</p>
+
+      <div class="btn-stack">
+        <a id="rsvpYesBtn" class="btn-pill btn-gold" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>Sí, asistiré</span>
+        </a>
+
+        <a id="rsvpNoBtn" class="btn-pill btn-ghost-ivory" href="#" target="_blank" rel="noopener noreferrer">
+          <span>No podré asistir</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. Sobre de Cierre -->
+    <footer class="closing-envelope reveal-block" aria-label="Firma de Mario Meregote">
+      <div class="closing-seal" aria-hidden="true"><span>M</span></div>
+      <p class="closing-text">Me encantaría que me acompañes</p>
+      <p class="closing-sign">Mario Meregote</p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURACIÓN
+       ========================================================================== */
+    const WHATSAPP_PHONE = "34617756422"; // +34 617 75 64 22
+
+    const envelopeGate = document.getElementById("envelopeGate");
+    const waxEnvelope = document.getElementById("waxEnvelope");
+    const openInviteBtn = document.getElementById("openInviteBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const invitationShell = document.getElementById("invitationShell");
+
+    const rsvpYesBtn = document.getElementById("rsvpYesBtn");
+    const rsvpNoBtn = document.getElementById("rsvpNoBtn");
+
+    /* ==========================================================================
+       ACTUALIZACIÓN DE ENLACES WHATSAPP
+       ========================================================================== */
+    function updateWhatsappLinks() {
+      const yesMsg = "¡Hola Mario! Confirmo con mucho gusto que SÍ asistiré a tu cumpleaños el sábado 19 de diciembre a las 10:30 PM en el bar de Chitón. ¡Nos vemos ahí!";
+      const noMsg = "Hola Mario, gracias por la invitación a tu cumpleaños. Lamentablemente en esta ocasión NO podré asistir. ¡Te deseo un excelente día!";
+
+      rsvpYesBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(yesMsg)}`;
+      rsvpNoBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(noMsg)}`;
+    }
+
+    /* ==========================================================================
+       APERTURA FLUIDA DEL SOBRE
+       ========================================================================== */
+    function openInvitation() {
+      if (envelopeGate.classList.contains("is-opened") || envelopeGate.classList.contains("is-opening")) return;
+      envelopeGate.classList.add("is-opening");
+
+      setTimeout(() => {
+        envelopeGate.classList.add("is-opened");
+        document.body.classList.remove("is-locked");
+        invitationShell.classList.add("is-visible");
+        replayBtn.classList.remove("is-hidden");
+        observeBlocks();
+      }, 650);
+    }
+
+    function replayEnvelope() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      envelopeGate.classList.remove("is-opened", "is-opening");
+      document.body.classList.add("is-locked");
+      invitationShell.classList.remove("is-visible");
+      replayBtn.classList.add("is-hidden");
+    }
+
+    waxEnvelope.addEventListener("click", openInvitation);
+    waxEnvelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+    openInviteBtn.addEventListener("click", openInvitation);
+    replayBtn.addEventListener("click", replayEnvelope);
+
+    /* ==========================================================================
+       SCROLL REVEAL SUAVE CON INTERSECTION OBSERVER
+       ========================================================================== */
+    function observeBlocks() {
+      const blocks = document.querySelectorAll(".reveal-block");
+      if (!("IntersectionObserver" in window)) {
+        blocks.forEach((b) => b.classList.add("in-view"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      );
+
+      blocks.forEach((block) => observer.observe(block));
+    }
+
+    // Inicializar al cargar
+    updateWhatsappLinks();
+
+    /* ==========================================================================
+       MÚSICA DE FONDO (AUTOPLAY AL CARGAR + FALLBACK EN PRIMER TOQUE MÓVIL)
+       ========================================================================== */
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    let userPausedMusic = false;
+
+    function syncMusicUI() {
+      if (!bgMusic || !musicToggleBtn) return;
+      const playing = !bgMusic.paused && !bgMusic.ended;
+      musicToggleBtn.classList.toggle("is-playing", playing);
+      musicToggleBtn.setAttribute("aria-label", playing ? "Pausar música" : "Reproducir música");
+    }
+
+    function tryPlayMusic() {
+      if (!bgMusic || userPausedMusic) return;
+      bgMusic.volume = 0.7;
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            syncMusicUI();
+            removeUnlockListeners();
+          })
+          .catch(() => {
+            syncMusicUI();
+          });
+      }
+    }
+
+    function unlockOnFirstGesture(e) {
+      if (e.target && e.target.closest("#musicToggleBtn")) return;
+      tryPlayMusic();
+    }
+
+    function removeUnlockListeners() {
+      window.removeEventListener("pointerdown", unlockOnFirstGesture);
+      window.removeEventListener("touchstart", unlockOnFirstGesture);
+      window.removeEventListener("click", unlockOnFirstGesture);
+      window.removeEventListener("keydown", unlockOnFirstGesture);
+    }
+
+    if (bgMusic && musicToggleBtn) {
+      bgMusic.addEventListener("play", syncMusicUI);
+      bgMusic.addEventListener("pause", syncMusicUI);
+
+      musicToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (bgMusic.paused) {
+          userPausedMusic = false;
+          tryPlayMusic();
+        } else {
+          userPausedMusic = true;
+          bgMusic.pause();
+          syncMusicUI();
+        }
+      });
+
+      window.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
+      window.addEventListener("touchstart", unlockOnFirstGesture, { passive: true });
+      window.addEventListener("click", unlockOnFirstGesture, { passive: true });
+      window.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", tryPlayMusic);
+      } else {
+        tryPlayMusic();
+      }
+      window.addEventListener("load", tryPlayMusic);
+    }
+  </script>
+</body>
+</html>
