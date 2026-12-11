@@ -1188,7 +1188,7 @@
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <!-- Música de fondo -->
-  <audio id="bgMusic" src="./cancion.mp3" autoplay loop preload="auto" playsinline></audio>
+  <audio id="bgMusic" src="./cancion.mp3" loop preload="auto" playsinline></audio>
   <button id="musicToggleBtn" class="music-fab" type="button" aria-label="Reproducir o pausar música" title="Música">
     <span class="music-bars" aria-hidden="true">
       <span></span><span></span><span></span><span></span>
@@ -1563,6 +1563,7 @@
        APERTURA FLUIDA DEL SOBRE
        ========================================================================== */
     function openInvitation() {
+      tryPlayMusic();
       if (envelopeGate.classList.contains("is-opened") || envelopeGate.classList.contains("is-opening")) return;
       envelopeGate.classList.add("is-opening");
 
@@ -1663,8 +1664,9 @@
     }
 
     function tryPlayMusic() {
-      if (!bgMusic || userPausedMusic) return;
-      bgMusic.volume = 0.7;
+      if (!bgMusic || userPausedMusic || !bgMusic.paused) return;
+      bgMusic.muted = false;
+      bgMusic.volume = 0.85;
       const playPromise = bgMusic.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
@@ -1684,8 +1686,7 @@
     }
 
     function removeUnlockListeners() {
-      window.removeEventListener("pointerdown", unlockOnFirstGesture);
-      window.removeEventListener("touchstart", unlockOnFirstGesture);
+      window.removeEventListener("touchend", unlockOnFirstGesture);
       window.removeEventListener("click", unlockOnFirstGesture);
       window.removeEventListener("keydown", unlockOnFirstGesture);
     }
@@ -1706,8 +1707,7 @@
         }
       });
 
-      window.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true });
-      window.addEventListener("touchstart", unlockOnFirstGesture, { passive: true });
+      window.addEventListener("touchend", unlockOnFirstGesture, { passive: true });
       window.addEventListener("click", unlockOnFirstGesture, { passive: true });
       window.addEventListener("keydown", unlockOnFirstGesture, { passive: true });
 
