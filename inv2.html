@@ -1404,11 +1404,259 @@
       </div>
     </section>
 
+    <!-- Tarjeta promocional estilo Motion Graphics (secuencia tipo recuerdo) -->
+    <div class="mb-6 reveal-block">
+      <style>
+        .mb-6 { margin-bottom: 1.5rem; }
+        .ocor-mg-card {
+          position: relative;
+          display: block;
+          width: 100%;
+          overflow: hidden;
+          border-radius: 1.5rem;
+          background: radial-gradient(circle at 80% 15%, rgba(90, 219, 127, 0.22), transparent 50%),
+                      radial-gradient(circle at 15% 85%, rgba(90, 219, 127, 0.14), transparent 55%),
+                      linear-gradient(145deg, #003b39 0%, #002726 55%, #001817 100%);
+          border: 1px solid rgba(90, 219, 127, 0.45);
+          padding: 1.25rem 1.25rem 1.35rem;
+          text-align: center;
+          text-decoration: none;
+          cursor: pointer;
+          box-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.75), 0 0 28px rgba(90, 219, 127, 0.16);
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .ocor-mg-card:hover {
+          border-color: rgba(90, 219, 127, 0.8);
+        }
+        .ocor-mg-card:active {
+          transform: scale(0.99);
+        }
+
+        .ocor-mg-card .relative { position: relative; }
+        .ocor-mg-card .z-10 { z-index: 10; }
+        .ocor-mg-card .flex { display: flex; }
+        .ocor-mg-card .flex-col { flex-direction: column; }
+        .ocor-mg-card .items-center { align-items: center; }
+        .ocor-mg-card .mb-1\.5 { margin-bottom: 0.375rem; }
+
+        .ocor-mg-sheen {
+          position: absolute;
+          inset: -40%;
+          background: linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(90, 219, 127, 0.12) 48%,
+            rgba(255, 255, 255, 0.08) 50%,
+            rgba(90, 219, 127, 0.12) 52%,
+            transparent 65%
+          );
+          pointer-events: none;
+          animation: ocorSheenSweep 5.5s ease-in-out infinite;
+        }
+
+        @keyframes ocorSheenSweep {
+          0% { transform: translateX(-60%) rotate(8deg); }
+          50%, 100% { transform: translateX(65%) rotate(8deg); }
+        }
+
+        .ocor-mg-ring {
+          position: absolute;
+          border-radius: 9999px;
+          border: 1px dashed rgba(90, 219, 127, 0.25);
+          pointer-events: none;
+        }
+        .ocor-mg-ring-1 {
+          width: 160px;
+          height: 160px;
+          top: -65px;
+          right: -55px;
+          animation: ocorOrbit 18s linear infinite;
+        }
+        .ocor-mg-ring-2 {
+          width: 120px;
+          height: 120px;
+          bottom: -50px;
+          left: -40px;
+          animation: ocorOrbit 14s linear infinite reverse;
+        }
+
+        @keyframes ocorOrbit {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        .ocor-logo-anim {
+          width: 2rem;
+          height: 2rem;
+          color: #5ADB7F;
+          animation: ocorLogoSpin 8s linear infinite;
+          filter: drop-shadow(0 0 8px rgba(90, 219, 127, 0.55));
+        }
+
+        @keyframes ocorLogoSpin {
+          0% { transform: rotate(0deg) scale(1); }
+          50% { transform: rotate(180deg) scale(1.08); }
+          100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Escenario compacto para la secuencia tipo recuerdo */
+        .ocor-mg-stage {
+          position: relative;
+          height: 84px;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .ocor-mg-slide {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 0.5rem;
+          opacity: 0;
+          pointer-events: none;
+          filter: blur(12px) sepia(0.35) brightness(1.25);
+          transform: scale(0.92);
+          transition:
+            opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+            filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ocor-mg-slide p {
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: #ffffff;
+          text-shadow: 0 0 14px rgba(90, 219, 127, 0.35);
+          line-height: 1.25;
+        }
+
+        .ocor-mg-slide.is-active {
+          opacity: 1;
+          pointer-events: auto;
+          filter: blur(0px) sepia(0) brightness(1);
+          transform: scale(1);
+        }
+
+        .ocor-mg-cta-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.6rem;
+          padding: 0.85rem 1.4rem;
+          border-radius: 9999px;
+          background: linear-gradient(135deg, #74f097 0%, #5ADB7F 55%, #37b85e 100%);
+          color: #002625;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          font-weight: 800;
+          font-size: 0.92rem;
+          text-decoration: none;
+          box-shadow: 0 0 0 0 rgba(90, 219, 127, 0.55), 0 10px 24px -6px rgba(90, 219, 127, 0.45);
+          animation: ocorBtnPulse 2.2s ease-in-out infinite;
+          transition: transform 0.18s ease, filter 0.18s ease;
+        }
+        .ocor-mg-cta-btn svg {
+          width: 1.25rem;
+          height: 1.25rem;
+          flex-shrink: 0;
+        }
+        .ocor-mg-cta-btn:hover {
+          transform: translateY(-2px) scale(1.03);
+          filter: brightness(1.06);
+        }
+        .ocor-mg-cta-btn:active {
+          transform: scale(0.98);
+        }
+
+        @keyframes ocorBtnPulse {
+          0%, 100% {
+            box-shadow: 0 0 0 0 rgba(90, 219, 127, 0.5), 0 10px 24px -6px rgba(90, 219, 127, 0.45);
+          }
+          50% {
+            box-shadow: 0 0 0 10px rgba(90, 219, 127, 0), 0 12px 30px -4px rgba(90, 219, 127, 0.65);
+          }
+        }
+      </style>
+
+      <a
+        href="https://wa.me/584243239681?text=Quiero%20que%20dise%C3%B1es%20mi%20pr%C3%B3xima%20invitaci%C3%B3n%20-%20vengo%20de%20la%20invitaci%C3%B3n%20de%203B.%20%E2%9C%A8%F0%9F%8E%84%F0%9F%8E%89%F0%9F%93%B2"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ocor-mg-card"
+      >
+        <div class="ocor-mg-sheen" aria-hidden="true"></div>
+        <div class="ocor-mg-ring ocor-mg-ring-1" aria-hidden="true"></div>
+        <div class="ocor-mg-ring ocor-mg-ring-2" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <svg class="ocor-logo-anim mb-1.5" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="11" />
+            <path d="M 50 13.5 A 36.5 36.5 0 0 1 85 60 C 70 48 58 46 50 50 C 56 36 56 24 50 13.5 Z" fill="currentColor" />
+            <path d="M 50 86.5 A 36.5 36.5 0 0 1 15 40 C 30 52 42 54 50 50 C 44 64 44 76 50 86.5 Z" fill="currentColor" />
+          </svg>
+
+          <div class="ocor-mg-stage" id="ocor-mg-stage">
+            <!-- Paso 1 -->
+            <div class="ocor-mg-slide is-active" data-mg-step="0">
+              <p class="text-xl sm:text-2xl font-bold uppercase tracking-wider text-white drop-shadow-[0_0_14px_rgba(90,219,127,0.35)]">
+                ¿Quieres una invitación como esta?
+              </p>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="ocor-mg-slide" data-mg-step="1">
+              <p class="text-xl sm:text-2xl font-bold uppercase tracking-wider text-white drop-shadow-[0_0_14px_rgba(90,219,127,0.35)]">
+                Contáctame y la hacemos por ti
+              </p>
+            </div>
+
+            <!-- Paso 3: Botón resaltado (espera 5s y reinicia) -->
+            <div class="ocor-mg-slide" data-mg-step="2">
+              <span class="ocor-mg-cta-btn">
+                <svg class="h-5 w-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.11c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+                </svg>
+                <span>Escribir por WhatsApp</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <script>
+        (() => {
+          const slides = document.querySelectorAll('#ocor-mg-stage .ocor-mg-slide');
+          if (!slides.length) return;
+          const durations = [1800, 2000, 5000];
+          let idx = 0;
+
+          function nextStep() {
+            slides[idx].classList.remove('is-active');
+            idx = (idx + 1) % slides.length;
+            slides[idx].classList.add('is-active');
+            setTimeout(nextStep, durations[idx]);
+          }
+
+          setTimeout(nextStep, durations[0]);
+        })();
+      </script>
+    </div>
+
     <!-- 6. Sobre de Cierre -->
-    <footer class="closing-envelope reveal-block" aria-label="Firma de Mario Meregote">
+    <section class="closing-envelope reveal-block" aria-label="Firma de Mario Meregote">
       <div class="closing-seal" aria-hidden="true"><span>M</span></div>
       <p class="closing-text">Me encantaría que me acompañes</p>
       <p class="closing-sign">Mario Meregote</p>
+    </section>
+
+    <footer style="text-align:center; padding: 6px 0 4px; font-family: var(--font-serif); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(229, 199, 126, 0.68);">
+      Desarrollado por OCOR
     </footer>
 
   </main>
